@@ -1288,9 +1288,10 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
   border-bottom: 1px solid var(--ink);
 }
 .scenario-no {
-  font-family: var(--hanja);
-  font-size: 11px;
-  letter-spacing: .2em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: .18em;
   color: var(--seal);
 }
 .scenario-title {

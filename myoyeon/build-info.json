@@ -1,11 +1,11 @@
 {
   "name": "myoyeon",
   "version": "2.0.0-mvp",
-  "built_at": "2026-12-01T10:16:05.325Z",
+  "built_at": "2026-12-01T10:21:35.745Z",
   "files_referenced": 16,
   "scripts_checked": 13,
   "cat_assets": 10,
-  "total_bytes": 773781,
+  "total_bytes": 773806,
   "notes": [
     "index.html 로컬 참조 16개 확인",
     "스크립트 13개 문법 확인",
