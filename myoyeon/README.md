@@ -6,8 +6,8 @@
 사주와 가치관 기반 관계 탐색 소개팅 **묘연(妙緣)** 의 1차 MVP 모바일 웹앱입니다.
 빌드 도구 없이 그대로 배포되는 정적 사이트이고, `apps/nyang-saju` 의 만세력 엔진(`@fullstackfamily/manseryeok` 1.3.0)을 그대로 가져와 **실제 사주명식**을 계산합니다.
 
-- 라이브: **https://m-vanta.github.io/myoyeon/**
-- 저장소: https://github.com/m-vanta/myoyeon
+- 라이브(임시): **https://m-vanta.github.io/nyang-saju/myoyeon/** — `myoyeon` 전용 저장소 생성 권한이 열리면 `https://m-vanta.github.io/myoyeon/` 로 옮깁니다.
+- 소스: `apps/myoyeon/` (GitHub App 권한으로 저장소 생성이 막혀, 현재는 공개 Pages 사이트의 `/myoyeon/` 하위 경로로 배포)
 - 화면 기준: 390×844 모바일(360px까지 대응)
 
 ---

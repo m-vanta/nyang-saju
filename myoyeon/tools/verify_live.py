@@ -66,6 +66,11 @@ async def main():
         await page.click("[data-next]")
         await page.wait_for_timeout(250)
         check("온보딩 3단계(가치관)", await page.locator("[data-must]").count() == 5)
+        # 선택지 클릭이 실제 상태에 반영되는지 (예시 값에 의존하지 않도록 직접 선택)
+        for axis in ["contact", "space", "conflict", "money", "affection"]:
+            await page.locator(f'[data-seg="val_{axis}"]').nth(1).click()
+        picked = await page.evaluate("() => (MY.get().onboard.draft.values || {})")
+        check("가치관 선택 반영", len(picked) == 5 and all(v == "b" for v in picked.values()), picked)
         await shot(page, "04-onboarding-3")
         await page.click("[data-submit]")
         await page.wait_for_timeout(700)

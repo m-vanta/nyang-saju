@@ -149,7 +149,10 @@
             else if (group === 'gender') setVal('gender', val);
             else if (group === 'prefer') setVal('prefer', val);
             else if (group === 'purpose') setVal('purpose', val);
-            else if (group.indexOf('val_') === 0) setVal(group.slice(4), val);
+            else if (group.indexOf('val_') === 0) {
+              st.onboard.draft.values = st.onboard.draft.values || {};
+              st.onboard.draft.values[group.slice(4)] = val;
+            }
           });
         });
 
