@@ -341,11 +341,33 @@
 
   /* ---------------- 화면 조각 ---------------- */
   function face(type, size) {
-    return '<span class="face ' + (size || '') + '"><img src="assets/faces/' + type.face + '" alt="" loading="lazy" /></span>';
+    return '<span class="face ' + (size || '') + '"><img src="assets/faces/white/' + type.face + '" alt="" loading="lazy" /></span>';
   }
   function kindChip(kind) {
-    var cls = kind === '공명' ? 'brass' : kind === '보완' ? 'seal' : '';
-    return '<span class="tag ' + (cls ? 'tag--' + cls : '') + '">' + kind + ' 궤도</span>';
+    var cls = kind === '공명' ? 'tag--seal' : kind === '보완' ? 'tag--teal' : 'tag--brass';
+    return '<span class="tag ' + cls + '">' + kind + ' 궤도</span>';
+  }
+  /* 태극 감응도·오행 5원·일월오봉도 같은 시그니처 그래픽 (app/taeguk.js) */
+  function tg() { return global.MY_TAEGUK; }
+  /* 섹션 머리 — 번호 · 제목 · 근거 배지 */
+  function secHead(no, title, basis) {
+    return '<div class="sec-head"><span class="sec-no"><span>' + no + '</span>' + title + '</span>' +
+      (basis ? '<span class="basis">' + basis + '</span>' : '') + '</div>';
+  }
+  /* 세로 인주 바 라벨 */
+  function vbar(title, basis) {
+    return '<div class="vbar"><i></i><h3 class="vbar-t">' + title + '</h3>' +
+      (basis ? '<span class="basis">' + basis + '</span>' : '') + '</div>';
+  }
+  /* 나 × 상대 — 아치 초상 비교 */
+  function split(me, you) {
+    return '<div class="split">' +
+      '<div class="port"><div class="port-frame"><img src="assets/faces/white/' + me.type.face + '" alt="" /></div>' +
+      '<span class="port-name">' + esc(me.name) + '</span><span class="port-sub">' + esc(me.type.short) + ' · ' + esc(me.type.elem) + '</span></div>' +
+      '<span class="split-x">×</span>' +
+      '<div class="port"><div class="port-frame"><img src="assets/faces/white/' + you.type.face + '" alt="" /></div>' +
+      '<span class="port-name">' + esc(you.name) + '</span><span class="port-sub">' + esc(you.type.short) + ' · ' + esc(you.type.elem) + '</span></div>' +
+      '</div>';
   }
   function elemChips(chart) {
     return '<div class="tags">' + ['목', '화', '토', '금', '수'].map(function (e) {
@@ -393,6 +415,10 @@
     openMenu: openMenu,
     face: face,
     kindChip: kindChip,
+    teg: tg,
+    secHead: secHead,
+    vbar: vbar,
+    split: split,
     elemChips: elemChips,
     pillarLine: pillarLine,
     stamp: stamp,

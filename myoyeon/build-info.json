@@ -1,14 +1,14 @@
 {
   "name": "myoyeon",
-  "version": "2.0.0-mvp",
-  "built_at": "2026-12-01T10:27:13.286Z",
-  "files_referenced": 16,
-  "scripts_checked": 13,
+  "version": "3.0.0-mvp-v3",
+  "built_at": "2026-12-01T10:45:00.479Z",
+  "files_referenced": 17,
+  "scripts_checked": 14,
   "cat_assets": 10,
-  "total_bytes": 774237,
+  "total_bytes": 798865,
   "notes": [
-    "index.html 로컬 참조 16개 확인",
-    "스크립트 13개 문법 확인",
+    "index.html 로컬 참조 17개 확인",
+    "스크립트 14개 문법 확인",
     "팔자 고양이 자산 10종 확인",
     "콘솔 출력 · 쿼리스트링 · 개인정보 해시 노출 점검",
     "라우트 10개 정의 확인"

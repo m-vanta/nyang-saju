@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app/views-home.js — 랜딩 · 온보딩 (빈티지 모던 오리엔탈 에디션)
+   app/views-home.js — 랜딩 · 온보딩 (V3 · 태극 감응도 × 일월오봉도)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7,6 +7,7 @@
   var MY = global.MY;
   var REL = global.MY_REL;
   var AXES = global.MY_VALUES;
+  var T = global.MY_TAEGUK;
 
   function opt(v, label, sub, pressed, group) {
     return '<button class="opt" data-seg="' + group + '" data-val="' + MY.esc(v) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' +
@@ -14,97 +15,63 @@
       (sub ? '<span class="opt-sub">' + MY.esc(sub) + '</span>' : '') + '</span></button>';
   }
 
-  /* 창호 슬릿 안의 그림 — 처마 · 소나무 · 돌 · 안개 */
-  function fan(x, y, r, n, spread, dir) {
-    var d = '';
-    for (var i = 0; i < n; i++) {
-      var a = dir + (n === 1 ? 0 : (i / (n - 1) - 0.5)) * spread;
-      d += 'M' + x + ' ' + y + 'l' + (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1) + ' ';
-    }
-    return d;
-  }
-
-  function slitArt() {
-    var R = -1.5708; /* 위쪽 */
-    /* 오른쪽에서 들어오는 소나무 가지 — 잎은 가는 선으로만 */
-    return '<svg viewBox="0 0 118 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      /* 달 */
-      '<circle cx="59" cy="122" r="36" fill="#F3EDE2" fill-opacity=".035" stroke="#F3EDE2" stroke-opacity=".22" stroke-width=".8"/>' +
-      /* 지붕 — 실루엣 */
-      '<g stroke="none" fill="#F3EDE2">' +
-      '<path fill-opacity=".10" d="M2 43 C26 32 92 32 116 43 L111 51 C87 44 31 44 7 51 Z"/>' +
-      '<path fill-opacity=".06" d="M7 51 C31 44 87 44 111 51 L108 56 C86 50 32 50 10 56 Z"/>' +
-      '</g>' +
-      '<g stroke="#F3EDE2" fill="none" stroke-linecap="round">' +
-      '<path d="M2 43 C26 32 92 32 116 43" stroke-opacity=".38" stroke-width=".9"/>' +
-      '<path d="M7 51 C31 44 87 44 111 51" stroke-opacity=".5" stroke-width=".9"/>' +
-      '<path d="M16 52 l-2 9 M32 50 l-1 9 M48 49 l0 9 M64 49 l0 9 M80 50 l-1 9 M96 52 l-2 9" stroke-opacity=".22" stroke-width=".7"/>' +
-      '<path d="M24 61 V78 M94 61 V78" stroke-opacity=".26" stroke-width=".9"/>' +
-      '<path d="M16 61 Q59 56 102 61" stroke-opacity=".18" stroke-width=".8"/>' +
-      '</g>' +
-      /* 겹겹의 산 */
-      '<g stroke="none" fill="#F3EDE2">' +
-      '<path fill-opacity=".10" d="M0 148 C12 132 22 136 32 150 C42 164 52 152 62 140 C74 126 86 132 96 148 C104 160 112 158 118 152 V236 H0 Z"/>' +
-      '<path fill-opacity=".15" d="M0 176 C12 160 26 166 38 178 C50 190 60 178 72 168 C84 158 98 166 118 182 V236 H0 Z"/>' +
-      '<path fill-opacity=".22" d="M0 204 C14 194 30 198 44 208 C58 218 74 214 88 206 C100 199 110 202 118 206 V236 H0 Z"/>' +
-      '</g>' +
-      '<g stroke="#F3EDE2" fill="none" stroke-linecap="round">' +
-      '<path d="M0 176 C12 160 26 166 38 178 C50 190 60 178 72 168 C84 158 98 166 118 182" stroke-opacity=".14" stroke-width=".7"/>' +
-      '<path d="M0 204 C14 194 30 198 44 208 C58 218 74 214 88 206 C100 199 110 202 118 206" stroke-opacity=".2" stroke-width=".7"/>' +
-      '</g>' +
-      /* 안개 */
-      '<g stroke="#F3EDE2" fill="none" stroke-linecap="round">' +
-      '<path d="M4 168 H62" stroke-opacity=".14" stroke-width=".7"/>' +
-      '<path d="M46 188 H112" stroke-opacity=".10" stroke-width=".7"/>' +
-      '</g>' +
-      '</svg>';
-  }
-
   /* ============================ 랜딩 ============================ */
   MY.define('home', function () {
-    var st = MY.get();
     var hasMe = MY.hasProfile();
-    var m = MY.me();
 
     var hero = '<section class="hero">' +
-      '<div class="hero-meta"><span>관계 탐색 · 제1호</span><span>사주 · 가치관 · 대화</span></div>' +
-      '<div class="hero-art">' +
-      '<div class="slit">' + slitArt() + '</div>' +
-      '<span class="slit-sun" aria-hidden="true"></span>' +
-      '<span class="hero-vertical">妙緣</span>' +
-      '<span class="hero-stamp">' + MY.stamp() + '</span>' +
-      '<span class="hero-caption">Est. 2026</span>' +
+      '<div class="hero-mast"><span>관계 탐색 · <b>제1호</b></span><span>사주 · 가치관 · 대화</span></div>' +
+
+      '<div class="wordmark"><span class="ko">묘연</span><span class="hj">妙緣</span></div>' +
+      '<p class="tagline">서로 다른 결, 하나의 조화</p>' +
+      '<p class="hero-sub">감응도로 발견하는, 두 사람의 조화. 점수 대신 우리가 어떤 관계를 만들 수 있는지 봅니다.</p>' +
+
+      '<div class="hero-visual">' +
+      '<span class="arch" aria-hidden="true"></span>' +
+      T.cloudLine() +
+      T.taegeuk({
+        a: '화', b: '목',
+        label: '감응 · 感應', phrase: '조화', sub: '두 결이 만나는 자리',
+        aria: '태극 감응도 · 조화'
+      }) +
       '</div>' +
-      '<h1 class="display hero-title">묘하게 끌리는 데는<br/><em>이유</em>가 있으니까.</h1>' +
-      '<p class="hero-sub">사주로 관심을 갖고, 가치관으로 확인하고, 대화로 결정합니다. 점수 대신, 우리가 어떤 연애를 하게 될지 봅니다.</p>' +
+      '<div class="hero-meta-row"><span>감응도 · 感應圖</span><b>묘연 妙緣</b></div>' +
+
       '<div class="btn-row">' +
-      '<button class="btn btn--arrow" data-go="' + (hasMe ? 'map' : 'onboard') + '">' + (hasMe ? '나의 인연 지도 이어보기' : '나의 인연 지도 만들기') + '</button>' +
+      '<button class="btn btn--arrow" data-go="' + (hasMe ? 'map' : 'onboard') + '">' + (hasMe ? '나의 인연 지도 이어보기' : '묘연 시작하기') + '</button>' +
       '<button class="btn btn--line" data-go="link">링크로 두 사람 궁합 보기</button>' +
       '</div>' +
+      '</section>';
+
+    var ilwol = '<div class="ilwol-band">' + T.ilwol({ dense: true }) + '</div>';
+
+    var four = '<section class="section-title">' +
+      '<p class="eyebrow">Four views</p>' +
+      '<h2 class="h2">묘연이 보는 네 가지</h2>' +
+      '<p class="page-lead">상대를 고르는 잣대가 아니라, 두 사람이 어떤 관계를 만들 수 있는지 보는 네 개의 창입니다.</p>' +
       '<div class="index">' +
-      '<div class="index-row"><span class="index-no">01</span><span><span class="index-t">사주로 관심을 갖고<small>命理</small></span><span class="index-d">타고난 기질과 끌림의 결을 먼저 봅니다</span></span></div>' +
-      '<div class="index-row"><span class="index-no">02</span><span><span class="index-t">가치관으로 확인하고<small>設問</small></span><span class="index-d">실제 생활의 답으로 맞는지 확인합니다</span></span></div>' +
-      '<div class="index-row"><span class="index-no">03</span><span><span class="index-t">대화로 결정한다<small>對話</small></span><span class="index-d">답변이 모이면 열리는 카드로 대화를 시작합니다</span></span></div>' +
+      '<div class="index-row"><span class="index-no">01</span><span><span class="index-t">나의 인연 지도<small>命理</small></span><span class="index-d">팔자 고양이와 오행 감응도로 내 결을 먼저 봅니다</span></span></div>' +
+      '<div class="index-row"><span class="index-no">02</span><span><span class="index-t">인연궤도<small>緣</small></span><span class="index-d">공명 · 보완 · 탐색, 순위 없는 관계 지도</span></span></div>' +
+      '<div class="index-row"><span class="index-no">03</span><span><span class="index-t">우리의 연애 미리보기<small>對話</small></span><span class="index-d">7가지 상황으로 보는 두 사람의 결</span></span></div>' +
+      '<div class="index-row"><span class="index-no">04</span><span><span class="index-t">인연 개봉<small>開封</small></span><span class="index-d">서로 답해야 열리는 블라인드 대화 카드</span></span></div>' +
       '</div>' +
       '</section>';
 
     var band = '<section class="band">' +
       '<svg class="band-art" viewBox="0 0 340 340" aria-hidden="true">' +
-      '<g fill="none" stroke="#B5945B" stroke-width=".8" stroke-opacity=".55">' +
-      '<circle cx="170" cy="170" r="150" stroke-dasharray="1 5"/>' +
-      '<ellipse cx="170" cy="170" rx="150" ry="62" transform="rotate(-24 170 170)"/>' +
-      '<ellipse cx="170" cy="170" rx="118" ry="118" stroke-opacity=".3"/>' +
-      '<circle cx="170" cy="170" r="34"/>' +
-      '<circle cx="170" cy="170" r="52" stroke-dasharray="2 6"/>' +
+      '<g fill="none" stroke="#B49359" stroke-width=".8" stroke-opacity=".5">' +
+      '<circle cx="170" cy="170" r="150" stroke-dasharray="1 6"/>' +
+      '<ellipse cx="170" cy="170" rx="150" ry="60" transform="rotate(-24 170 170)"/>' +
+      '<ellipse cx="170" cy="170" rx="112" ry="112" stroke-opacity=".3"/>' +
+      '<circle cx="170" cy="170" r="44"/>' +
       '</g></svg>' +
-      '<p class="kicker">What we read</p>' +
-      '<h2 class="band-title">묘연이 보는<br/>네 가지</h2>' +
-      '<p class="band-sub">상대를 고르는 잣대가 아니라, 두 사람이 어떤 관계를 만들 수 있는지 보는 네 개의 창입니다.</p>' +
+      '<p class="kicker">What we don’t do</p>' +
+      '<h2 class="band-title">궁합 점수는<br/>만들지 않습니다</h2>' +
+      '<p class="band-sub">두 사람의 오행과 실제 설문 응답만 봅니다. 순위도, 확률도, 갈등이 생길 시점도 말하지 않아요.</p>' +
       '<div class="band-list">' +
-      '<div class="band-row"><span class="n">01</span><span><span class="t">나의 인연 지도</span><span class="d">팔자 고양이 · 연애 성향 · 끌림의 유형 · 관계의 욕구</span></span></div>' +
-      '<div class="band-row"><span class="n">02</span><span><span class="t">인연궤도</span><span class="d">공명 · 보완 · 탐색, 순위 없는 관계 지도</span></span></div>' +
-      '<div class="band-row"><span class="n">03</span><span><span class="t">우리의 연애 미리보기</span><span class="d">7가지 상황으로 보는 두 사람의 결</span></span></div>' +
-      '<div class="band-row"><span class="n">04</span><span><span class="t">인연 개봉</span><span class="d">서로 답해야 열리는 블라인드 대화 카드</span></span></div>' +
+      '<div class="band-row"><span class="n">[명리]</span><span><span class="t">오행의 관계</span><span class="d">상생 · 비화 · 상극 — 기질이 만나는 방식</span></span></div>' +
+      '<div class="band-row"><span class="n">[설문]</span><span><span class="t">실제 응답</span><span class="d">다섯 질문에 고른 답을 그대로 인용</span></span></div>' +
+      '<div class="band-row"><span class="n">[가설]</span><span><span class="t">관계의 결</span><span class="d">공명 · 보완 · 탐색, 순서에 의미 없음</span></span></div>' +
       '</div>' +
       '</section>';
 
@@ -119,18 +86,10 @@
       '<p>묘연은 나와 나의 인연이 주인공이고, 냥도사는 관계를 해설하는 조력자로만 등장합니다.</p>' +
       '<p>사주 해석은 관계를 이해하는 하나의 관점이며, 미래나 결과를 예측하지 않습니다. 궁합 점수·순위도 만들지 않아요.</p>' +
       '<p>1차 MVP 프로토타입 · 결제와 실제 매칭은 아직 연결되어 있지 않습니다.</p>' +
-      '<div class="foot-sign"><span class="en">Myoyeon — Vol.01</span><span class="mk">사주와 가치관 기반 관계 탐색</span></div>' +
+      '<div class="foot-sign"><span class="en">Myoyeon — Vol.01</span><span class="mk">감응도로 발견하는 두 사람의 조화</span></div>' +
       '</footer>';
 
-    return {
-      html: '<div class="page">' + hero + band + quote + foot + '</div>',
-      mount: function (root) {
-        if (hasMe && m) {
-          var b = root.querySelector('.btn-row .btn');
-          if (b) b.setAttribute('data-go', 'map');
-        }
-      }
-    };
+    return { html: '<div class="page">' + hero + ilwol + four + band + quote + foot + '</div>' };
   });
 
   /* ============================ 온보딩 ============================ */
@@ -170,10 +129,10 @@
 
     var head = '<div class="form-head">' +
       '<div class="steps"><i class="' + (step >= 1 ? 'on' : '') + '"></i><i class="' + (step >= 2 ? 'on' : '') + '"></i><i class="' + (step >= 3 ? 'on' : '') + '"></i></div>' +
-      '<p class="kicker">' + (isEdit ? '내 정보 수정' : '나의 인연 지도 만들기') + '</p>' +
+      '<p class="eyebrow">' + (isEdit ? '내 정보 수정' : '나의 인연 지도 만들기') + '</p>' +
       '<p class="step-no">' + (step === 1 ? '01 — 나' : step === 2 ? '02 — 조건' : '03 — 가치관') + '</p>' +
-      '<h1 class="h1 mt-8">' + (step === 1 ? '먼저, 나를<br/>알려 주세요' : step === 2 ? '어떤 인연을<br/>찾고 있나요' : '관계에서 중요한<br/>다섯 가지') + '</h1>' +
-      '<p class="lead">' + (step === 1 ? '생년월일시로 만세력 명식을 세우고, 팔자 고양이를 찾습니다.' :
+      '<h1 class="page-title mt-8">' + (step === 1 ? '먼저, 나를<br/>알려 주세요' : step === 2 ? '어떤 인연을<br/>찾고 있나요' : '관계에서 중요한<br/>다섯 가지') + '</h1>' +
+      '<p class="page-lead">' + (step === 1 ? '생년월일시로 만세력 명식을 세우고, 팔자 고양이와 오행 감응도를 만듭니다.' :
         step === 2 ? '조건은 사람을 거르는 기준이 아니라, 서로의 생활을 맞추는 첫 단계예요.' :
         '같은 질문에 다르게 답하는 지점이, 두 사람이 확인해야 할 곳입니다.') + '</p>' +
       '</div>';
@@ -194,7 +153,6 @@
     return {
       html: '<div class="page">' + head + '<div>' + body + '</div>' + nav + '</div>',
       mount: function (root) {
-        /* 값 반영 */
         function setVal(k, v) { st.onboard.draft[k] = v; }
 
         root.querySelectorAll('[data-seg]').forEach(function (btn) {
@@ -236,7 +194,6 @@
         var pmax = root.querySelector('#f-pmax');
         if (pmax) pmax.addEventListener('change', function () { setVal('prefMax', numVal(pmax)); });
 
-        /* 필수 조건 (최대 2) */
         root.querySelectorAll('[data-must]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             var id = btn.getAttribute('data-must');
@@ -264,7 +221,6 @@
           MY.render();
         });
 
-        /* 이동 */
         var next = root.querySelector('[data-next]');
         if (next) next.addEventListener('click', function () {
           var err = validateStep(step, st.onboard.draft, root);
@@ -311,7 +267,7 @@
       }).join('') + '</div><span class="hint">인연궤도에 놓일 데모 프로필을 고르는 기준이에요.</span></div>' +
 
       '<div class="field"><span class="label">생년월일<span class="req">*</span></span>' +
-      '<div class="segmented" style="margin-bottom:16px">' +
+      '<div class="segmented" style="margin-bottom:18px">' +
       ['양력', '음력'].map(function (c) {
         return '<button data-seg="calendar" data-val="' + c + '" aria-pressed="' + ((d.calendar === 'lunar') === (c === '음력')) + '">' + c + '</button>';
       }).join('') + '</div>' +
@@ -356,7 +312,7 @@
   function step3(d) {
     var html = '';
     AXES.forEach(function (axis, idx) {
-      html += '<div class="field"><span class="label"><span class="num" style="color:var(--seal)">' + (idx + 1) + '</span> ' + MY.esc(axis.question) + '</span><div class="opts">' +
+      html += '<div class="field"><span class="label"><span class="num" style="color:var(--red)">' + (idx + 1) + '</span> ' + MY.esc(axis.question) + '</span><div class="opts">' +
         axis.options.map(function (o) {
           return opt(o.id, o.label, o.line, d.values[axis.id] === o.id, 'val_' + axis.id);
         }).join('') + '</div></div>';
@@ -364,7 +320,7 @@
     html += '<div class="field"><span class="label">타협할 수 없는 필수 조건 <span class="hint" style="display:inline">(최대 2개)</span></span><div class="tags">' +
       AXES.map(function (a) {
         var on = (d.musts || []).indexOf(a.id) >= 0;
-        return '<button class="tag" data-must="' + a.id + '" aria-pressed="' + on + '" style="padding:8px 12px;font-size:11.5px">' + MY.esc(a.label) + '</button>';
+        return '<button class="tag" data-must="' + a.id + '" aria-pressed="' + on + '" style="padding:10px 12px;font-size:13px">' + MY.esc(a.label) + '</button>';
       }).join('') + '</div><span class="hint">상대가 다른 답을 골랐을 때, 인연 상세에서 짚어 드려요.</span></div>';
     return html;
   }

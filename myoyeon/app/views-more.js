@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app/views-more.js — CORE 04 인연 개봉 · 링크 궁합 · 참여 신청
+   app/views-more.js — CORE 04 인연 개봉 · 링크 궁합 · 참여 신청 (V3)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7,6 +7,7 @@
   var MY = global.MY;
   var REL = global.MY_REL;
   var AXES = global.MY_VALUES;
+  var T = global.MY_TAEGUK;
 
   var ELEM_LINE = {
     목: '곧게 뻗는 기질이라 좋고 싫음이 말에 먼저 묻어나는 편이에요',
@@ -28,9 +29,7 @@
     수: '바쁠 때 속으로 삼키는 편이라, 서로 괜찮은 척하다가 나중에 터질 수 있어요.'
   };
 
-  function secHead(no, title, basis) {
-    return '<div class="sec-head"><span class="sec-no"><span>' + no + '</span>' + title + '</span>' + (basis ? '<span class="basis">' + basis + '</span>' : '') + '</div>';
-  }
+  var secHead = MY.secHead;
 
   /* ==================================================================
      CORE 04 · 인연 개봉 카드
@@ -121,12 +120,14 @@
 
     var html = '<div class="page">' +
       '<div class="form-head">' +
-      '<p class="kicker">Core 04 · 인연 개봉</p>' +
-      '<h1 class="h1 mt-14">' + MY.esc(person.name) + ' 님과<br/>답이 모이면 열리는 카드</h1>' +
-      '<p class="lead">내가 먼저 답하면 상대의 답이 함께 열려요. 카드가 열린 만큼 대화의 재료가 쌓입니다.</p>' +
-      '<div class="tags mt-20"><span class="tag tag--seal">' + opened + ' / ' + CARDS.length + ' 카드 열림</span>' +
-      '<span class="tag">' + MY.esc(person.name) + ' · ' + v.type.name + '</span></div>' +
+      '<p class="eyebrow">Core 04 · 인연 개봉</p>' +
+      '<h1 class="page-title mt-14">' + MY.esc(person.name) + ' 님과<br/>답이 모이면 열리는 카드</h1>' +
+      '<p class="page-lead">내가 먼저 답하면 상대의 답이 함께 열려요. 카드가 열린 만큼 감응도의 연결선도 이어집니다.</p>' +
       '</div>' +
+
+      T.connection({ a: m.chart.dayMasterElem, b: v.chart.dayMasterElem, opened: opened, total: CARDS.length }) +
+      '<p class="cap center">' + MY.esc(m.profile.name) + ' × ' + MY.esc(person.name) + ' · ' + opened + ' / ' + CARDS.length + ' 카드 열림</p>' +
+
       '<div class="mt-20">' + cards + '</div>' +
       (opened === CARDS.length
         ? '<div class="note mt-28"><div class="note-head">' + MY.face(m.type, 'face--xs') + '<span class="note-who">냥도사</span></div>' +
@@ -187,7 +188,7 @@
 
   function birthFields(prefix, d) {
     d = d || {};
-    return '<div class="segmented" style="margin-bottom:16px">' +
+    return '<div class="segmented" style="margin-bottom:18px">' +
       ['양력', '음력'].map(function (c) {
         return '<button data-cal="' + prefix + '" data-val="' + c + '" aria-pressed="' + ((d.calendar === 'lunar') === (c === '음력')) + '">' + c + '</button>';
       }).join('') + '</div>' +
@@ -215,9 +216,9 @@
 
     var html = '<div class="page">' +
       '<div class="form-head">' +
-      '<p class="kicker">두 사람 링크 궁합</p>' +
-      '<h1 class="h1 mt-14">짝사랑도, 지인도<br/>두 사람의 인연 궤도를 봅니다</h1>' +
-      '<p class="lead">상대의 생년월일시만 알면, 사주로 두 사람의 결을 먼저 볼 수 있어요. 가치관 설문은 각자 답해야 열립니다.</p>' +
+      '<p class="eyebrow">두 사람 링크 궁합</p>' +
+      '<h1 class="page-title mt-14">짝사랑도, 지인도<br/>두 사람의 감응도를 봅니다</h1>' +
+      '<p class="page-lead">상대의 생년월일시만 알면, 사주로 두 사람의 결을 먼저 볼 수 있어요. 가치관 설문은 각자 답해야 열립니다.</p>' +
       '</div>' +
 
       '<div class="field mt-28">' + meBlock + '</div>' +
@@ -332,20 +333,25 @@
 
     var html = '<div class="page">' +
       '<div class="form-head">' +
-      '<p class="kicker">두 사람의 결 · 사주 기반</p>' +
-      '<h1 class="h1 mt-14">' + MY.esc(link.me.name) + ' <span style="color:var(--seal)">×</span> ' + MY.esc(link.you.name) + '</h1>' +
-      '<p class="lead">' + MY.esc(rel.label) + ' · ' + MY.esc(rel.phrase) + '</p>' +
+      '<p class="eyebrow">두 사람의 결 · 사주 기반</p>' +
+      '<h1 class="page-title mt-14">' + MY.esc(link.me.name) + ' <span style="color:var(--red)">×</span> ' + MY.esc(link.you.name) + '</h1>' +
+      '<p class="page-lead">' + MY.esc(rel.label) + ' · ' + MY.esc(rel.phrase) + '</p>' +
       '</div>' +
 
-      '<div class="pair mt-20">' +
-      '<div class="pair-side">' + MY.face(meType, 'face--md') +
-      '<div><div class="person-name">' + MY.esc(link.me.name) + '</div><div class="person-sub">' + meType.name + ' · ' + meChart.dayMasterHanja + '</div></div></div>' +
-      '<span class="pair-x">×</span>' +
-      '<div class="pair-side">' + MY.face(youType, 'face--md') +
-      '<div><div class="person-name">' + MY.esc(link.you.name) + '</div><div class="person-sub">' + youType.name + ' · ' + youChart.dayMasterHanja + '</div></div></div>' +
+      MY.split({ name: link.me.name, type: meType }, { name: link.you.name, type: youType }) +
+
+      '<div class="tegs mt-24">' +
+      T.taegeuk({
+        a: meChart.dayMasterElem, b: youChart.dayMasterElem,
+        label: kind,
+        phrase: T.compactRelation(meChart.dayMasterElem, youChart.dayMasterElem, rel.kind),
+        sub: rel.label,
+        aria: '두 사람의 태극 감응도 · ' + kind
+      }) +
+      '<p class="tegs-caption">두 사람의 일간 오행으로 그린 감응도 — 점수가 아니라 결입니다</p>' +
       '</div>' +
 
-      '<div class="tags mt-14">' + MY.kindChip(kind) + '<span class="tag">' + rel.kind + '</span>' +
+      '<div class="tags mt-20">' + MY.kindChip(kind) + '<span class="tag">' + rel.kind + '</span>' +
       '<span class="tag tag--brass">가치관 설문 전</span></div>' +
 
       '<div class="note mt-20"><div class="note-head">' + MY.face(meType, 'face--xs') + '<span class="note-who">냥도사 해설</span></div>' +
@@ -353,7 +359,7 @@
       '<span class="basis">근거 · 일주 ' + meChart.pillars.day.hanja + ' × ' + youChart.pillars.day.hanja + ' · 일간 ' + meChart.dayMasterHanja + ' × ' + youChart.dayMasterHanja + '</span></div>' +
 
       scenes.map(function (s, i) {
-        return '<section class="sec">' + secHead('0' + (i + 1), s.t, '[명리]') +
+        return '<section class="sec">' + MY.vbar(s.t, '[명리]') +
           '<p class="body">' + MY.esc(s.p) + '</p>' +
           '<div class="kv mt-14"><div class="kv-row"><span class="kv-k">조율</span><span class="kv-v">' + MY.esc(s.tip) + '</span></div>' +
           '<div class="kv-row"><span class="kv-k">질문</span><span class="kv-v">' + MY.esc(s.ask) + '</span></div></div></section>';
@@ -365,7 +371,7 @@
       '<section class="sec">' + secHead('04', '이 결과 공유하기', '[익명 링크]') +
       '<p class="body">생년월일 없이, 익명 코드만 담은 링크를 만들 수 있어요.</p>' +
       (code
-        ? '<div class="kv mt-14"><div class="kv-row"><span class="kv-k">링크</span><span class="kv-v" style="word-break:break-all;font-size:12px">' + MY.esc(inviteUrl(code)) + '</span></div></div>' +
+        ? '<div class="kv mt-14"><div class="kv-row"><span class="kv-k">링크</span><span class="kv-v" style="word-break:break-all;font-size:14px">' + MY.esc(inviteUrl(code)) + '</span></div></div>' +
           '<div class="btn-row btn-row--inline mt-14"><button class="btn btn--sm" data-copy>링크 복사</button>' +
           '<button class="btn btn--sm btn--line" data-share>공유하기</button></div>'
         : '<div class="btn-row btn-row--inline mt-14"><button class="btn btn--sm" data-make>익명 링크 만들기</button></div>') +
@@ -422,9 +428,9 @@
       return {
         html: '<div class="page">' +
           '<div class="form-head">' +
-          '<p class="kicker">초대받은 인연</p>' +
-          '<h1 class="h1 mt-14">이 링크는<br/>다른 기기에서 만들어진 초대예요</h1>' +
-          '<p class="lead">1차 MVP에서는 두 사람의 결과가 서버로 전송되지 않고, 초대를 만든 기기의 저장소에만 남아요. 그래서 지금 이 기기에서는 결과를 열 수 없습니다.</p>' +
+          '<p class="eyebrow">초대받은 인연</p>' +
+          '<h1 class="page-title mt-14">이 링크는<br/>다른 기기에서 만들어진 초대예요</h1>' +
+          '<p class="page-lead">1차 MVP에서는 두 사람의 결과가 서버로 전송되지 않고, 초대를 만든 기기의 저장소에만 남아요. 그래서 지금 이 기기에서는 결과를 열 수 없습니다.</p>' +
           '</div>' +
           '<p class="body mt-20">정식 버전에서는 초대받은 분이 자기 생년월일을 넣으면, 서버에서 두 사람의 결을 계산해 보여 줄 예정이에요. 지금은 내 인연 지도를 먼저 만들어 볼 수 있어요.</p>' +
           '<div class="btn-row mt-28"><button class="btn btn--arrow" data-go="onboard">나의 인연 지도 만들기</button>' +
@@ -449,12 +455,15 @@
       return {
         html: '<div class="page">' +
           '<div class="form-head">' +
-          '<p class="kicker">참여 신청 완료</p>' +
-          '<h1 class="h1 mt-14">신청이 접수됐어요</h1>' +
-          '<p class="lead">지금은 1차 MVP라 서버로 보내지 않고 이 기기에만 저장했어요. 접수번호를 확인해 주세요.</p>' +
+          '<p class="eyebrow">참여 신청 완료</p>' +
+          '<h1 class="page-title mt-14">신청이<br/>접수됐어요</h1>' +
+          '<p class="page-lead">지금은 1차 MVP라 서버로 보내지 않고 이 기기에만 저장했어요. 접수번호를 확인해 주세요.</p>' +
           '</div>' +
-          '<div class="kv mt-20"><div class="kv-row"><span class="kv-k">접수번호</span><span class="kv-v">' + MY.esc(st.apply.no) + '</span></div>' +
-          '<div class="kv-row"><span class="kv-k">신청자</span><span class="kv-v">' + MY.esc(st.apply.data.name) + '</span></div>' +
+          '<div class="framed framed--trad mt-24">' +
+          '<p class="eyebrow">접수번호</p>' +
+          '<p class="h2 mt-14">' + MY.esc(st.apply.no) + '</p>' +
+          '</div>' +
+          '<div class="kv mt-20"><div class="kv-row"><span class="kv-k">신청자</span><span class="kv-v">' + MY.esc(st.apply.data.name) + '</span></div>' +
           '<div class="kv-row"><span class="kv-k">생활권</span><span class="kv-v">' + MY.esc(st.apply.data.area) + '</span></div>' +
           '<div class="kv-row"><span class="kv-k">목적</span><span class="kv-v">' + MY.esc(st.apply.data.purpose) + '</span></div>' +
           '</div>' +
@@ -472,9 +481,9 @@
 
     var html = '<div class="page">' +
       '<div class="form-head">' +
-      '<p class="kicker">실제 소개팅 참여 신청</p>' +
-      '<h1 class="h1 mt-14">조건이 맞는 인연이 모이면<br/>먼저 알려 드릴게요</h1>' +
-      '<p class="lead">1차 MVP는 수요를 확인하는 단계예요. 성별·연령·생활권 분포를 보고 실제 매칭을 시작합니다.</p>' +
+      '<p class="eyebrow">실제 소개팅 참여 신청</p>' +
+      '<h1 class="page-title mt-14">조건이 맞는 인연이<br/>모이면 먼저 알려 드릴게요</h1>' +
+      '<p class="page-lead">1차 MVP는 수요를 확인하는 단계예요. 성별·연령·생활권 분포를 보고 실제 매칭을 시작합니다.</p>' +
       '</div>' +
 
       '<div class="field mt-28"><label class="label" for="a-name">닉네임<span class="req">*</span></label>' +

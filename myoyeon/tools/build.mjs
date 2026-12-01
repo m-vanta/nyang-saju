@@ -52,12 +52,12 @@ const typesSrc = readFileSync(join(root, 'data/types.js'), 'utf8');
 const faces = [...typesSrc.matchAll(/face:\s*'([^']+)'/g)].map((x) => x[1]);
 if (faces.length !== 10) fail(`팔자 고양이 자산이 10개가 아닙니다: ${faces.length}`);
 for (const f of faces) {
-  if (!existsSync(join(root, 'assets/faces', f))) fail(`고양이 자산이 없습니다: assets/faces/${f}`);
+  if (!existsSync(join(root, 'assets/faces/white', f))) fail(`흰 배경 고양이 자산이 없습니다: assets/faces/white/${f}`);
 }
 notes.push(`팔자 고양이 자산 ${faces.length}종 확인`);
 
 /* 4) 개인정보가 콘솔·URL로 새지 않는지 ---------------------------------- */
-const appFiles = ['app/core.js', 'app/views-home.js', 'app/views-core.js', 'app/views-more.js', 'app/boot.js'];
+const appFiles = ['app/core.js', 'app/taeguk.js', 'app/views-home.js', 'app/views-core.js', 'app/views-more.js', 'app/boot.js'];
 for (const f of appFiles) {
   const src = readFileSync(join(root, f), 'utf8');
   if (/console\.(log|info|debug|warn)\(/.test(src)) fail(`${f}: console 출력이 남아 있습니다`);
@@ -79,7 +79,7 @@ notes.push('라우트 10개 정의 확인');
 /* 결과 ------------------------------------------------------------------- */
 const info = {
   name: 'myoyeon',
-  version: '2.0.0-mvp',
+  version: '3.0.0-mvp-v3',
   built_at: new Date().toISOString(),
   files_referenced: refs.size,
   scripts_checked: scripts.length,
