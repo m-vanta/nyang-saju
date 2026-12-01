@@ -7,7 +7,9 @@
 빌드 도구 없이 그대로 배포되는 정적 사이트이고, `apps/nyang-saju` 의 만세력 엔진(`@fullstackfamily/manseryeok` 1.3.0)을 그대로 가져와 **실제 사주명식**을 계산합니다.
 
 - 라이브: **https://m-vanta.github.io/myoyeon/**
-- 저장소: **https://github.com/m-vanta/myoyeon** (GitHub Pages · main 브랜치 루트)
+- 저장소: **https://github.com/m-vanta/myoyeon** (main 브랜치 루트)
+- Pages 켜기: 저장소 **Settings → Pages → Source: Deploy from a branch → main / (root) → Save** 한 번이면 열립니다. (연결된 GitHub App에 `pages`·`workflows` 권한이 없어 API로는 활성화되지 않습니다)
+- 그 전까지의 미리보기: https://m-vanta.github.io/nyang-saju/myoyeon/
 - 소스: `apps/myoyeon/`
 - 화면 기준: 390×844 모바일(360px까지 대응)
 

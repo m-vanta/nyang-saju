@@ -1447,10 +1447,19 @@ button.tag[aria-pressed="true"] { background: var(--ink); border-color: var(--in
   position: relative; z-index: 1;
 }
 .lock-teaser.is-blur {
-  filter: blur(4px);
-  opacity: .5;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
   user-select: none;
   pointer-events: none;
+  min-height: 62px;
+  background-image:
+    linear-gradient(rgba(243, 237, 226, .26), rgba(243, 237, 226, .26)),
+    linear-gradient(rgba(243, 237, 226, .22), rgba(243, 237, 226, .22)),
+    linear-gradient(rgba(243, 237, 226, .16), rgba(243, 237, 226, .16));
+  background-repeat: no-repeat;
+  background-size: 100% 5px, 86% 5px, 94% 5px;
+  background-position: 0 4px, 0 24px, 0 44px;
 }
 .lock-price {
   display: flex;
