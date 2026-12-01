@@ -94,7 +94,7 @@
       '<div class="ident-body">' +
       '<div class="ident-name">' + MY.esc(name) + '</div>' +
       '<div class="ident-sub">' + t.hanja + ' · ' + t.short + ' · ' + t.name + '</div>' +
-      '<div class="tags">' + basisChip('일주 ' + c.pillars.day.hanja) + basisChip('일간 ' + c.dayMasterHanja) +
+      '<div class="tags">' + basisChip('일주 ' + c.pillars.day.hanja) +
       (c.flags.hourUnknown ? basisChip('시주 없음 · 6글자') : basisChip('사주 8글자')) + '</div>' +
       '</div>' +
       MY.stamp() +
