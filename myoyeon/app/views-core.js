@@ -293,7 +293,7 @@
     var svg = orbitSvg(positions);
     var nodes = positions.map(function (p) {
       var v = p.v;
-      var lx = (p.cos * 33).toFixed(1), ly = (p.sin * 33).toFixed(1);
+      var lx = (p.cos * 36).toFixed(1), ly = (p.sin * 36).toFixed(1);
       return '<button class="node" data-node="' + v.person.id + '" data-tone="' + (v.orbit.type === '공명' ? 'purple' : v.orbit.type === '보완' ? 'rose' : 'ink') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-label="' + MY.esc(v.person.name) + ' 인연 상세">' +
         MY.face(v.type) + '<span class="nm" style="left:calc(50% + ' + lx + 'px);top:calc(50% + ' + ly + 'px)">' + MY.esc(v.person.name) + '</span></button>';
     }).join('');

@@ -363,7 +363,7 @@ a { color: inherit; }
   position: absolute; transform: translate(-50%, -50%); z-index: 4;
   width: 42px; height: 42px; padding: 0; display: block;
 }
-.node .face { width: 42px; height: 42px; box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3.2px rgba(23,27,50,.10), 0 6px 16px rgba(23,27,50,.12); transition: transform .25s, box-shadow .25s; }
+.node .face { width: 38px; height: 38px; box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3.2px rgba(23,27,50,.10), 0 6px 16px rgba(23,27,50,.12); transition: transform .25s, box-shadow .25s; }
 .node[data-tone="rose"] .face { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3.2px rgba(217,154,168,.55), 0 6px 16px rgba(23,27,50,.12); }
 .node[data-tone="purple"] .face { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 3.2px rgba(167,155,229,.6), 0 6px 16px rgba(23,27,50,.12); }
 .node .nm { position: absolute; transform: translate(-50%, -50%); font-size: 12px; font-weight: 700; color: var(--navy); background: rgba(248,246,241,.93); padding: 0 4px; border-radius: 6px; white-space: nowrap; line-height: 1.45; }
