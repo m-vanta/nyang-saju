@@ -293,7 +293,7 @@
     var svg = orbitSvg(positions);
     var nodes = positions.map(function (p) {
       var v = p.v;
-      var lx = (p.cos * 36).toFixed(1), ly = (p.sin * 36).toFixed(1);
+      var lx = (p.cos * 32).toFixed(1), ly = (p.sin * 35).toFixed(1);
       return '<button class="node" data-node="' + v.person.id + '" data-tone="' + (v.orbit.type === '공명' ? 'purple' : v.orbit.type === '보완' ? 'rose' : 'ink') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-label="' + MY.esc(v.person.name) + ' 인연 상세">' +
         MY.face(v.type) + '<span class="nm" style="left:calc(50% + ' + lx + 'px);top:calc(50% + ' + ly + 'px)">' + MY.esc(v.person.name) + '</span></button>';
     }).join('');
@@ -353,7 +353,7 @@
       groups[k].forEach(function (v, i) {
         var ang = start + inner * ((i + 0.5) / n);
         var rad = ang * Math.PI / 180;
-        out.push({ v: v, ang: ang, x: 50 + 30.5 * Math.cos(rad), y: 50 + 30.5 * Math.sin(rad), key: k, cos: Math.cos(rad), sin: Math.sin(rad) });
+        out.push({ v: v, ang: ang, x: 50 + 30.6 * Math.cos(rad), y: 50 + 37.2 * Math.sin(rad), key: k, cos: Math.cos(rad), sin: Math.sin(rad) });
       });
       cursor += span + gap;
     });
@@ -361,25 +361,29 @@
   }
 
   function orbitSvg(positions) {
-    var cx = 175, cy = 175, r = 107;
+    var cx = 175, cy = 215, rx = 107, ry = 160;
     var keys = ['공명', '보완', '탐색'];
     var arcs = '';
     var colors = { '공명': '#A79BE5', '보완': '#D99AA8', '탐색': '#8C8FA3' };
+    function pt(ang) {
+      var r = ang * Math.PI / 180;
+      return [cx + rx * Math.cos(r), cy + ry * Math.sin(r)];
+    }
     keys.forEach(function (k) {
       var pts = positions.filter(function (p) { return p.key === k; });
       if (!pts.length) return;
       var a0 = pts[0].ang - 9, a1 = pts[pts.length - 1].ang + 9;
       if (pts.length === 1) { a0 = pts[0].ang - 16; a1 = pts[0].ang + 16; }
-      var p0 = [cx + r * Math.cos(a0 * Math.PI / 180), cy + r * Math.sin(a0 * Math.PI / 180)];
-      var p1 = [cx + r * Math.cos(a1 * Math.PI / 180), cy + r * Math.sin(a1 * Math.PI / 180)];
+      var p0 = pt(a0), p1 = pt(a1);
       var large = (a1 - a0) > 180 ? 1 : 0;
-      arcs += '<path d="M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + '" fill="none" stroke="' + colors[k] + '" stroke-width="2" opacity=".7" stroke-linecap="round"/>';
-
+      arcs += '<path d="M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) +
+        ' A' + rx + ' ' + ry + ' 0 ' + large + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) +
+        '" fill="none" stroke="' + colors[k] + '" stroke-width="2" opacity=".72" stroke-linecap="round"/>';
     });
-    return '<svg viewBox="0 0 350 350" aria-hidden="true">' +
-      '<circle cx="175" cy="175" r="' + r + '" fill="none" stroke="rgba(23,27,50,.08)" stroke-width="1" class="orbit-dash"/>' +
-      '<circle cx="175" cy="175" r="86" fill="none" stroke="rgba(23,27,50,.05)" stroke-width="1"/>' +
-      '<circle cx="175" cy="175" r="132" fill="none" stroke="rgba(23,27,50,.04)" stroke-width="1"/>' +
+    return '<svg viewBox="0 0 350 430" aria-hidden="true">' +
+      '<ellipse cx="175" cy="215" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="rgba(23,27,50,.09)" stroke-width="1" class="orbit-dash"/>' +
+      '<ellipse cx="175" cy="215" rx="86" ry="128" fill="none" stroke="rgba(23,27,50,.05)" stroke-width="1"/>' +
+      '<ellipse cx="175" cy="215" rx="132" ry="196" fill="none" stroke="rgba(23,27,50,.04)" stroke-width="1"/>' +
       arcs + '</svg>';
   }
 
