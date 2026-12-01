@@ -596,3 +596,9 @@ a { color: inherit; }
   .face { width: 84px; height: 84px; }
   .scenario-title { font-size: 20px; }
 }
+
+/* aspect-ratio 를 지원하지 않는 브라우저(구형 iOS) 대비 */
+@supports not (aspect-ratio: 350 / 430) {
+  .orbit-stage { height: 400px; }
+  .hero-orbit { height: 268px; }
+}
