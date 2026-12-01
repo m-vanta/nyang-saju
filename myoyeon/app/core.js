@@ -1,5 +1,5 @@
 /* ==========================================================================
-   app/core.js — 상태 · 저장 · 라우터 · 공통 UI
+   app/core.js — 상태 · 저장 · 라우터 · 공통 UI (빈티지 모던 오리엔탈 에디션)
    --------------------------------------------------------------------------
    · 개인정보(이름·생년월일)는 localStorage 에만 둔다. URL·콘솔·전송 없음.
    · 화면은 해시 라우트(#/map, #/orbit/p01 …)로만 이동하고, 라우트에는
@@ -173,7 +173,8 @@
     if (result.mount) result.mount(view);
     bindGo(view);
     global.scrollTo({ top: 0, behavior: 'auto' });
-    document.getElementById('boot').classList.add('is-gone');
+    var boot = document.getElementById('boot');
+    if (boot) boot.classList.add('is-gone');
   }
 
   function bindGo(root) {
@@ -204,7 +205,11 @@
       down: '<path d="M6 9l6 6 6-6"/>',
       heart: '<path d="M12 20s-7-4.6-7-9.4A4 4 0 0112 7a4 4 0 017 3.6C19 15.4 12 20 12 20z"/>'
     }[name] || '';
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+
+  function menuMark() {
+    return '<i><b></b><b></b><b></b></i>';
   }
 
   function drawTopbar(r) {
@@ -212,8 +217,8 @@
     var meta = ROUTE_META[r.name] || ROUTE_META.home;
     bar.setAttribute('data-mode', meta.bar);
     if (meta.bar === 'home') {
-      bar.innerHTML = '<a class="brand" href="#/home"><span class="brand-hanja">妙緣</span><span class="brand-ko">묘연</span></a>' +
-        '<button class="iconbtn" data-menu aria-label="메뉴">' + icon('menu') + '</button>';
+      bar.innerHTML = '<a class="brand" href="#/home"><span class="brand-h">妙緣</span><span class="brand-en">Myoyeon</span></a>' +
+        '<button class="menu-btn" data-menu aria-label="목록">목록' + menuMark() + '</button>';
     } else {
       var backTarget = r.name === 'person' ? 'orbit' : (r.name === 'preview' || r.name === 'cards') && r.id ? 'person/' + r.id : 'map';
       if (r.name === 'onboard') backTarget = 'home';
@@ -221,7 +226,7 @@
       if (r.name === 'invite') backTarget = 'home';
       bar.innerHTML = '<button class="iconbtn" data-back aria-label="뒤로">' + icon('back') + '</button>' +
         '<span class="topbar-title">' + (meta.title || '') + '</span>' +
-        '<button class="iconbtn" data-menu aria-label="메뉴">' + icon('menu') + '</button>';
+        '<button class="menu-btn" data-menu aria-label="목록">목록' + menuMark() + '</button>';
       bar.querySelector('[data-back]').addEventListener('click', function () {
         if (global.history.length > 1) global.history.back();
         else go(backTarget);
@@ -236,14 +241,14 @@
     if (!meta.tab) { bar.hidden = true; return; }
     bar.hidden = false;
     var items = [
-      { tab: 'map', label: '인연 지도', route: 'map', ic: 'map' },
-      { tab: 'orbit', label: '인연궤도', route: 'orbit', ic: 'orbit' },
-      { tab: 'preview', label: '연애 미리보기', route: state.ui.person ? 'preview/' + state.ui.person : 'orbit', ic: 'play' },
-      { tab: 'cards', label: '인연 개봉', route: state.ui.person ? 'cards/' + state.ui.person : 'orbit', ic: 'cards' }
+      { tab: 'map', no: '01', label: '인연 지도', route: 'map' },
+      { tab: 'orbit', no: '02', label: '인연궤도', route: 'orbit' },
+      { tab: 'preview', no: '03', label: '연애 미리보기', route: state.ui.person ? 'preview/' + state.ui.person : 'orbit' },
+      { tab: 'cards', no: '04', label: '인연 개봉', route: state.ui.person ? 'cards/' + state.ui.person : 'orbit' }
     ];
     bar.innerHTML = items.map(function (it) {
-      return '<a href="#/' + it.route + '" data-go="' + it.route + '" class="' + (it.tab === meta.tab ? 'is-on' : '') + '">' +
-        icon(it.ic) + '<span>' + it.label + '</span></a>';
+      return '<a href="#/' + it.route + '" data-go="' + it.route + '" data-no="' + it.no + '" class="' + (it.tab === meta.tab ? 'is-on' : '') + '">' +
+        '<span>' + it.label + '</span></a>';
     }).join('');
     bindGo(bar);
   }
@@ -281,7 +286,7 @@
     var root = document.getElementById('modal-root');
     root.innerHTML = '<div class="scrim" data-scrim></div>' +
       '<div class="sheet" role="dialog" aria-modal="true">' +
-      '<div class="sheet-grip"></div>' +
+      '<div class="sheet-rule"></div>' +
       '<button class="iconbtn sheet-close" data-close aria-label="닫기">' + icon('close') + '</button>' +
       inner + '</div>';
     root.classList.add('is-on');
@@ -291,26 +296,35 @@
     if (opts.mount) opts.mount(root);
   }
 
+  function menuRow(no, title, sub, route) {
+    return '<button class="index-row" data-menu-go="' + route + '" style="width:100%;border-left:0;border-right:0;border-top:0">' +
+      '<span class="index-no">' + no + '</span>' +
+      '<span><span class="index-t">' + title + '</span><span class="index-d">' + sub + '</span></span>' +
+      '</button>';
+  }
+
   function openMenu() {
     modal(
-      '<h3 class="h2">묘연</h3>' +
-      '<p class="meta">사주와 가치관 기반 관계 탐색 소개팅 · 1차 MVP</p>' +
-      '<hr class="rule">' +
-      '<button class="person-row" data-menu-go="map"><div class="person-main"><div class="person-name">나의 인연 지도</div><div class="person-sub">내 팔자 고양이와 관계의 욕구</div></div>' + icon('chev') + '</button>' +
-      '<button class="person-row" data-menu-go="orbit"><div class="person-main"><div class="person-name">인연궤도</div><div class="person-sub">공명 · 보완 · 탐색 궤도의 인연</div></div>' + icon('chev') + '</button>' +
-      '<button class="person-row" data-menu-go="link"><div class="person-main"><div class="person-name">두 사람 링크 궁합</div><div class="person-sub">짝사랑·지인과의 인연 궁합</div></div>' + icon('chev') + '</button>' +
-      '<button class="person-row" data-menu-go="apply"><div class="person-main"><div class="person-name">소개팅 참여 신청</div><div class="person-sub">수도권 중심 실제 인연 신청</div></div>' + icon('chev') + '</button>' +
-      '<hr class="rule">' +
-      '<button class="person-row" data-reset><div class="person-main"><div class="person-name">내 정보 지우기</div><div class="person-sub">이 기기에 저장된 입력을 모두 삭제</div></div></button>' +
-      '<p class="cap mt-14">입력한 이름·생년월일은 이 기기(브라우저 저장소)에만 저장됩니다. 서버로 보내지 않아요. 실제 결제·매칭도 아직 연결되어 있지 않은 프로토타입입니다.</p>',
+      '<p class="kicker">Contents</p>' +
+      '<h3 class="h2 mt-8">묘연 妙緣</h3>' +
+      '<p class="cap mt-8">사주와 가치관 기반 관계 탐색 · 1차 MVP</p>' +
+      '<div class="index mt-20">' +
+      menuRow('01', '나의 인연 지도', '내 팔자 고양이와 관계의 욕구', 'map') +
+      menuRow('02', '인연궤도', '공명 · 보완 · 탐색 궤도의 인연', 'orbit') +
+      menuRow('03', '두 사람 링크 궁합', '짝사랑 · 지인과의 인연 궁합', 'link') +
+      menuRow('04', '소개팅 참여 신청', '수도권 중심 실제 인연 신청', 'apply') +
+      '</div>' +
+      '<div class="btn-row"><button class="textlink" data-reset>내 정보 지우기</button></div>' +
+      '<p class="cap mt-20">입력한 이름·생년월일은 이 기기(브라우저 저장소)에만 저장됩니다. 서버로 보내지 않아요. 실제 결제·매칭도 아직 연결되어 있지 않은 프로토타입입니다.</p>',
       {
         mount: function (root) {
           root.querySelectorAll('[data-menu-go]').forEach(function (b) {
             b.addEventListener('click', function () { closeModal(); go(b.getAttribute('data-menu-go')); });
           });
           root.querySelector('[data-reset]').addEventListener('click', function () {
-            modal('<h3 class="h2">내 정보를 지울까요?</h3><p class="body mt-8">이 기기에 저장된 이름·생년월일·설문 응답·카드 답변이 모두 사라집니다. 되돌릴 수 없어요.</p>' +
-              '<div class="btn-row"><button class="btn" data-yes>모두 지우기</button><button class="btn btn--ghost" data-no>취소</button></div>',
+            modal('<p class="kicker">Reset</p><h3 class="h2 mt-8">내 정보를 지울까요?</h3>' +
+              '<p class="body mt-14">이 기기에 저장된 이름·생년월일·설문 응답·카드 답변이 모두 사라집니다. 되돌릴 수 없어요.</p>' +
+              '<div class="btn-row"><button class="btn" data-yes>모두 지우기</button><button class="btn btn--line" data-no>취소</button></div>',
               {
                 mount: function (r2) {
                   r2.querySelector('[data-no]').addEventListener('click', function () { closeModal(); });
@@ -330,14 +344,14 @@
     return '<span class="face ' + (size || '') + '"><img src="assets/faces/' + type.face + '" alt="" loading="lazy" /></span>';
   }
   function kindChip(kind) {
-    var cls = kind === '공명' ? 'gong' : kind === '보완' ? 'bo' : 'tam';
-    return '<span class="kind kind--' + cls + '">' + kind + ' 궤도</span>';
+    var cls = kind === '공명' ? 'brass' : kind === '보완' ? 'seal' : '';
+    return '<span class="tag ' + (cls ? 'tag--' + cls : '') + '">' + kind + ' 궤도</span>';
   }
   function elemChips(chart) {
-    return '<div class="chips">' + ['목', '화', '토', '금', '수'].map(function (e) {
+    return '<div class="tags">' + ['목', '화', '토', '금', '수'].map(function (e) {
       var n = chart.counts[e];
       var on = n > 0;
-      return '<span class="chip' + (on ? '' : ' chip--basis') + '">' + e + ' ' + n + '</span>';
+      return '<span class="tag' + (on ? '' : ' tag--brass') + '">' + e + ' ' + n + '</span>';
     }).join('') + '</div>';
   }
   function pillarLine(chart) {
@@ -346,6 +360,10 @@
     if (p.hour) arr.push(p.hour);
     return arr.map(function (x) { return x.hanja; }).join(' ');
   }
+  function stamp(big) {
+    return '<span class="stamp ' + (big || '') + '" aria-hidden="true">妙<br/>緣</span>';
+  }
+  function basisTag(t) { return '<span class="basis">' + esc(t) + '</span>'; }
 
   global.MY = {
     state: state,
@@ -377,6 +395,8 @@
     kindChip: kindChip,
     elemChips: elemChips,
     pillarLine: pillarLine,
+    stamp: stamp,
+    basisTag: basisTag,
     seed: function () { return Math.random().toString(36).slice(2, 8); }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
