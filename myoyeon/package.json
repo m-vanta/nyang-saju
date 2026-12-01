@@ -1,0 +1,12 @@
+{
+  "name": "myoyeon",
+  "version": "2.0.0-mvp",
+  "private": true,
+  "description": "묘연(妙緣) — 사주와 가치관 기반 관계 탐색 소개팅, 1차 MVP 모바일 웹앱",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "verify": "python3 tools/verify_live.py"
+  }
+}
