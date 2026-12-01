@@ -162,18 +162,32 @@
     var canvas = document.createElement('canvas');
     canvas.width = 1080; canvas.height = 1350;
     var ctx = canvas.getContext('2d');
-    var img = new Image();
-    img.onload = function () { drawCard(ctx, m, t, c, img); download(canvas); };
-    img.onerror = function () { drawCard(ctx, m, t, c, null); download(canvas); };
-    img.src = 'assets/faces/' + t.face;
+    var fonts = (document.fonts && document.fonts.load)
+      ? Promise.all([
+        document.fonts.load('800 74px Paperlogy'),
+        document.fonts.load('700 34px Paperlogy'),
+        document.fonts.load('400 36px Paperlogy'),
+        document.fonts.load('500 28px Paperlogy')
+      ]).catch(function () { })
+      : Promise.resolve();
+    var image = new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () { resolve(img); };
+      img.onerror = function () { resolve(null); };
+      img.src = 'assets/faces/' + t.face;
+    });
+    Promise.all([fonts, image]).then(function (res) {
+      drawCard(ctx, m, t, c, res[1]);
+      download(canvas);
+    });
   }
 
   function drawCard(ctx, m, t, c, img) {
     var W = 1080, H = 1350;
     ctx.fillStyle = '#F8F6F1'; ctx.fillRect(0, 0, W, H);
-    var g = ctx.createRadialGradient(W / 2, 0, 40, W / 2, 0, 900);
-    g.addColorStop(0, 'rgba(167,155,229,.22)'); g.addColorStop(1, 'rgba(167,155,229,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, 620);
+    var g = ctx.createRadialGradient(W / 2, -160, 40, W / 2, -160, 1000);
+    g.addColorStop(0, 'rgba(167,155,229,.20)'); g.addColorStop(1, 'rgba(167,155,229,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.strokeStyle = 'rgba(23,27,50,.14)'; ctx.lineWidth = 2; ctx.strokeRect(46, 46, W - 92, H - 92);
 
     ctx.fillStyle = '#171B32';
@@ -187,10 +201,10 @@
     /* 고양이 */
     if (img) {
       ctx.save();
-      ctx.beginPath(); ctx.arc(W / 2, 415, 168, 0, Math.PI * 2); ctx.clip();
-      ctx.drawImage(img, W / 2 - 175, 240, 350, 350);
+      ctx.beginPath(); ctx.arc(W / 2, 408, 178, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(img, W / 2 - 190, 218, 380, 380);
       ctx.restore();
-      ctx.beginPath(); ctx.arc(W / 2, 415, 168, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.arc(W / 2, 408, 178, 0, Math.PI * 2);
       ctx.strokeStyle = 'rgba(23,27,50,.12)'; ctx.lineWidth = 2; ctx.stroke();
     }
 
@@ -209,7 +223,7 @@
 
     ctx.font = '700 26px "Paperlogy", sans-serif';
     ctx.fillStyle = 'rgba(23,27,50,.5)';
-    ctx.fillText('일주 ' + c.pillars.day.hanja + '  ·  ' + c.dayMasterHanja + '  ·  ' + c.dayMasterName + '  ·  오행 ' + c.tiedMax.join('·'), W / 2, 968);
+    ctx.fillText('일주 ' + c.pillars.day.hanja + '  ·  일간 ' + c.dayMasterHanja + '  ·  오행 ' + c.tiedMax.join('·'), W / 2, 968);
 
     var tags = (t.tags || []).join('   ·   ');
     if (tags) {
