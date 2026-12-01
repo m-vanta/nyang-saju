@@ -293,11 +293,9 @@
     var svg = orbitSvg(positions);
     var nodes = positions.map(function (p) {
       var v = p.v;
-      var rad = p.ang * Math.PI / 180;
-      var sin = Math.sin(rad), cos = Math.cos(rad);
-      var dir = Math.abs(sin) > 0.55 ? (sin > 0 ? 'below' : 'above') : (cos > 0 ? 'right' : 'left');
+      var lx = (p.cos * 33).toFixed(1), ly = (p.sin * 33).toFixed(1);
       return '<button class="node" data-node="' + v.person.id + '" data-tone="' + (v.orbit.type === '공명' ? 'purple' : v.orbit.type === '보완' ? 'rose' : 'ink') + '" style="left:' + p.x + '%;top:' + p.y + '%" aria-label="' + MY.esc(v.person.name) + ' 인연 상세">' +
-        MY.face(v.type) + '<span class="nm nm--' + dir + '">' + MY.esc(v.person.name) + '</span></button>';
+        MY.face(v.type) + '<span class="nm" style="left:calc(50% + ' + lx + 'px);top:calc(50% + ' + ly + 'px)">' + MY.esc(v.person.name) + '</span></button>';
     }).join('');
 
     var list = ['공명', '보완', '탐색'].map(function (k) {
@@ -318,9 +316,9 @@
       '<p class="lead">조건만 맞는 사람이 아니라, 어떤 관계를 만들 수 있는 사람인지 봅니다.</p>' +
       '<div class="orbit-stage">' + svg + '<div class="orbit-center"><span class="hanja">妙緣</span><span class="nm">' + MY.esc(m.profile.name) + '</span><span class="sm">' + m.type.name + '</span></div>' + nodes + '</div>' +
       '<div class="orbit-legend">' +
-      '<div><b><span class="dot" style="background:#A79BE5"></span>공명</b><span>닮은 결을 발견하는 관계</span></div>' +
-      '<div><b><span class="dot" style="background:#D99AA8"></span>보완</b><span>다른 장점이 채워지는 관계</span></div>' +
-      '<div><b><span class="dot" style="background:#8C8FA3"></span>탐색</b><span>차이를 알아가는 관계</span></div>' +
+      '<div><b><span class="dot" style="background:#A79BE5"></span>공명 <em>' + groups['공명'].length + '</em></b><span>닮은 결을 발견하는 관계</span></div>' +
+      '<div><b><span class="dot" style="background:#D99AA8"></span>보완 <em>' + groups['보완'].length + '</em></b><span>다른 장점이 채워지는 관계</span></div>' +
+      '<div><b><span class="dot" style="background:#8C8FA3"></span>탐색 <em>' + groups['탐색'].length + '</em></b><span>차이를 알아가는 관계</span></div>' +
       '</div>' +
       '<p class="cap mt-14">궤도는 관계의 결이고, 순위가 아니에요. 같은 궤도 안의 순서에도 의미가 없습니다.</p>' +
       '<p class="cap mt-8">지금 보시는 인연 ' + views.length + '명은 화면 확인용 데모 프로필이에요. 실제 회원이 아닙니다.</p>' +
@@ -355,7 +353,7 @@
       groups[k].forEach(function (v, i) {
         var ang = start + inner * ((i + 0.5) / n);
         var rad = ang * Math.PI / 180;
-        out.push({ v: v, ang: ang, x: 50 + 34.5 * Math.cos(rad), y: 50 + 34.5 * Math.sin(rad), key: k });
+        out.push({ v: v, ang: ang, x: 50 + 30.5 * Math.cos(rad), y: 50 + 30.5 * Math.sin(rad), key: k, cos: Math.cos(rad), sin: Math.sin(rad) });
       });
       cursor += span + gap;
     });
@@ -363,7 +361,7 @@
   }
 
   function orbitSvg(positions) {
-    var cx = 175, cy = 175, r = 121;
+    var cx = 175, cy = 175, r = 107;
     var keys = ['공명', '보완', '탐색'];
     var arcs = '';
     var colors = { '공명': '#A79BE5', '보완': '#D99AA8', '탐색': '#8C8FA3' };
@@ -375,15 +373,13 @@
       var p0 = [cx + r * Math.cos(a0 * Math.PI / 180), cy + r * Math.sin(a0 * Math.PI / 180)];
       var p1 = [cx + r * Math.cos(a1 * Math.PI / 180), cy + r * Math.sin(a1 * Math.PI / 180)];
       var large = (a1 - a0) > 180 ? 1 : 0;
-      arcs += '<path d="M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + '" fill="none" stroke="' + colors[k] + '" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>';
-      var mid = (a0 + a1) / 2, mr = r - 54;
-      var lx = cx + mr * Math.cos(mid * Math.PI / 180), ly = cy + mr * Math.sin(mid * Math.PI / 180);
-      arcs += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + colors[k] + '" letter-spacing="1.5">' + k + '</text>';
+      arcs += '<path d="M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + large + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + '" fill="none" stroke="' + colors[k] + '" stroke-width="2" opacity=".7" stroke-linecap="round"/>';
+
     });
     return '<svg viewBox="0 0 350 350" aria-hidden="true">' +
       '<circle cx="175" cy="175" r="' + r + '" fill="none" stroke="rgba(23,27,50,.08)" stroke-width="1" class="orbit-dash"/>' +
-      '<circle cx="175" cy="175" r="107" fill="none" stroke="rgba(23,27,50,.05)" stroke-width="1"/>' +
-      '<circle cx="175" cy="175" r="155" fill="none" stroke="rgba(23,27,50,.04)" stroke-width="1"/>' +
+      '<circle cx="175" cy="175" r="86" fill="none" stroke="rgba(23,27,50,.05)" stroke-width="1"/>' +
+      '<circle cx="175" cy="175" r="132" fill="none" stroke="rgba(23,27,50,.04)" stroke-width="1"/>' +
       arcs + '</svg>';
   }
 
