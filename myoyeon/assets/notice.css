@@ -1,0 +1,403 @@
+/* ==========================================================================
+   묘연 개편 준비 안내 — 단일 정적 안내판 (비상 안내 / 안전 폴백)
+   · 순백 바탕 · 먹선 1px · 강조색 하나(청록)
+   · 본문 16px · 보조 13px · 최소 12px
+   · 인라인 스타일 없음 (CSP style-src 'self' 와 함께 동작)
+   ========================================================================== */
+
+/* ------------------------------------------------------------- fonts */
+@font-face {
+  font-family: 'Pretendard';
+  src: url('../fonts/Pretendard-Subset.woff2') format('woff2-variations');
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('../fonts/Paperlogy-4Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('../fonts/Paperlogy-5Medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('../fonts/Paperlogy-7Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Paperlogy';
+  src: url('../fonts/Paperlogy-8ExtraBold.woff2') format('woff2');
+  font-weight: 800 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Myoyeon Hanja';
+  src: url('../fonts/Hanja-Subset.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------- tokens */
+:root {
+  --white: #FFFFFF;
+  --ink: #111111;
+  --ink-84: rgba(17, 17, 17, .84);
+  --ink-70: rgba(17, 17, 17, .70);
+  --ink-62: rgba(17, 17, 17, .62);
+  --rule: rgba(17, 17, 17, .15);
+  --rule-2: rgba(17, 17, 17, .07);
+  --teal: #0F4F46;
+  --red: #C33224;
+
+  --display: 'Paperlogy', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --num: 'Pretendard', 'Paperlogy', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --hanja: 'Myoyeon Hanja', 'Paperlogy', serif;
+
+  --pad: 24px;
+  --measure: 600px;
+}
+
+/* ------------------------------------------------------------- reset */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--white);
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink-84);
+  font-family: var(--display);
+  font-size: 16px;
+  line-height: 1.75;
+  letter-spacing: -0.012em;
+  font-weight: 400;
+  word-break: keep-all;         /* 한국어 어절 중간 줄바꿈 방지 */
+  overflow-wrap: break-word;    /* 긴 주소·키 이름은 필요할 때만 끊는다 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, ul, ol, li, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--teal); color: var(--white); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+.num { font-family: var(--num); font-feature-settings: 'tnum' 1; letter-spacing: 0; }
+.hanja { font-family: var(--hanja); letter-spacing: .04em; }
+
+/* ------------------------------------------------------------- topbar */
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--white);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-ko {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.brand-seal {
+  font-family: var(--hanja);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: .06em;
+  color: var(--white);
+  background: var(--red);
+  padding: 4px 5px;
+}
+.topbar-note {
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: var(--ink-62);
+}
+
+/* ------------------------------------------------------------- layout */
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+/* ------------------------------------------------------------- hero */
+.hero {
+  padding: 42px 0 6px;
+}
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .13em;
+  color: var(--ink-62);
+}
+.eyebrow-sep { color: var(--ink-62); }
+
+h1 {
+  margin-top: 16px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(26px, 7.2vw, 34px);
+  line-height: 1.36;
+  letter-spacing: -0.048em;
+  color: var(--ink);
+}
+.lead {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.78;
+  letter-spacing: -0.014em;
+  color: var(--ink-84);
+  max-width: 30em;
+}
+
+/* ------------------------------------------------------------- section */
+.sec {
+  padding: 30px 0 32px;
+  border-top: 1px solid var(--rule);
+}
+.hero + .sec { margin-top: 30px; }
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.sec-no {
+  font-family: var(--num);
+  font-feature-settings: 'tnum' 1;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--ink-62);
+}
+h2 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.032em;
+  color: var(--ink);
+}
+.sub {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-70);
+}
+
+/* ------------------------------------------------------------- plain list */
+.plain li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+.plain li:first-child { padding-top: 4px; }
+.plain li:last-child { border-bottom: 0; padding-bottom: 0; }
+.plain b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.plain span {
+  display: block;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-70);
+}
+.plain--sm b { font-size: 15px; }
+.plain--sm span { font-size: 13.5px; }
+
+/* ------------------------------------------------------------- state */
+.state {
+  margin-top: 18px;
+  padding: 15px 18px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--teal);
+  background: var(--white);
+}
+.state-text {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.warn {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(195, 50, 36, .38);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #8C2418;
+}
+
+/* ------------------------------------------------------------- facts */
+.facts {
+  margin-top: 20px;
+  border-top: 1px solid var(--rule-2);
+}
+.fact {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule-2);
+}
+.fact dt {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-62);
+}
+.fact dd {
+  font-size: 15px;
+  line-height: 1.6;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------- sub head */
+.sub-head {
+  margin: 28px 0 2px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .01em;
+  color: var(--ink-70);
+}
+
+/* ------------------------------------------------------------- notes */
+.foot-note {
+  margin-top: 18px;
+  font-size: 13px;
+  line-height: 1.72;
+  color: var(--ink-62);
+}
+.foot-note code {
+  white-space: nowrap;
+  font-family: var(--num);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  color: var(--ink-70);
+}
+.hint {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--ink-62);
+}
+.result {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--teal);
+}
+.result:empty { display: none; }
+.result[data-tone="alert"] { color: #8C2418; }
+
+/* ------------------------------------------------------------- buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 22px;
+  padding: 12px 18px;
+  border: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.024em;
+  transition: background-color .16s ease, color .16s ease;
+}
+.btn-mark {
+  flex: 0 0 auto;
+  font-family: var(--num);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.btn:hover, .btn:focus-visible {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn--solid {
+  background: var(--ink);
+  color: var(--white);
+}
+.btn--solid:hover, .btn--solid:focus-visible {
+  background: #000000;
+}
+
+/* ------------------------------------------------------------- footer */
+.pagefoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 8px;
+  padding: 22px 0 44px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-62);
+}
+
+/* ------------------------------------------------------------- small screens */
+@media (max-width: 359px) {
+  :root { --pad: 20px; }
+  .fact { grid-template-columns: 84px 1fr; }
+  .brand-ko { font-size: 18px; }
+}
+
+@media (min-width: 640px) {
+  .hero { padding-top: 54px; }
+  .lead { font-size: 17.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

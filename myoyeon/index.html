@@ -1,48 +1,151 @@
 <!DOCTYPE html>
+<!--
+  묘연(MYOYEON) 안전 폴백 안내판 — 개편 준비 기간의 단일 정적 페이지.
+  이 파일이 묘연의 안전 폴백 기준입니다. 프로토타입 V3(48a4e05) 등 이전 빌드로 되돌리지 않습니다.
+  운영·롤백 문서: apps/myoyeon/docs/v7-architecture/v7.1/task02-report/ROLLBACK.md
+  · 입력 폼·신청 기능·동적 HTML 렌더링 없음 (DOM 은 이 정적 마크업이 전부)
+  · URL 파라미터를 읽지 않음 (보안·접근 제한을 URL 로 만들지 않음)
+-->
 <html lang="ko">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'" />
 <meta name="theme-color" content="#FFFFFF" />
-<title>묘연(妙緣) · 감응도로 발견하는 두 사람의 조화</title>
-<meta name="description" content="사주로 관심을 갖고, 가치관으로 확인하고, 대화로 결정한다. 태극 감응도와 인연궤도, 우리의 연애 미리보기, 인연 개봉 카드까지. 묘연(妙緣) 1차 MVP." />
-<meta property="og:title" content="묘연(妙緣) — 서로 다른 결, 하나의 조화" />
-<meta property="og:description" content="감응도로 발견하는, 두 사람의 조화. 사주와 가치관으로 찾는 인연 궤도." />
+<meta name="myoyeon-build" content="emergency-notice-1.0.1" />
+<meta name="robots" content="noindex" />
+<title>묘연 · 서비스 개편 준비 안내</title>
+<meta name="description" content="묘연은 프로토타입 점검과 정식 서비스 개편을 준비하고 있습니다. 이 기기에 남아 있던 묘연 임시 데이터는 이 페이지를 열 때 정리됩니다." />
+<meta property="og:title" content="묘연 — 서비스 개편 준비 안내" />
+<meta property="og:description" content="묘연은 지금, 개편을 준비하고 있어요. 이 기기의 묘연 임시 데이터는 정리했습니다. 냥도사는 그대로예요." />
 <meta property="og:type" content="website" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Pretendard-Subset.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Paperlogy-8ExtraBold.woff2" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Paperlogy-7Bold.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/Paperlogy-4Regular.woff2" />
+<link rel="stylesheet" href="assets/notice.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFFFFF'/%3E%3Crect x='0.5' y='0.5' width='63' height='63' fill='none' stroke='%23111111'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23C33224' stroke-width='2'/%3E%3Cpath d='M32 12 A20 20 0 0 0 32 32 A20 20 0 0 1 32 52' fill='none' stroke='%230F4F46' stroke-width='2'/%3E%3C/svg%3E" />
 </head>
 <body>
 
-<div id="boot" class="boot">
-  <div class="boot-mark">妙緣</div>
-  <div class="boot-line"></div>
-</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-ko">묘연</span>
+      <span class="brand-seal" lang="zh">妙緣</span>
+    </div>
+    <span class="topbar-note">개편 준비 안내</span>
+  </div>
+</header>
 
-<header id="topbar" class="topbar" data-mode="home"></header>
-<main id="view" class="view" tabindex="-1"></main>
-<nav id="tabbar" class="tabbar" aria-label="주요 화면"></nav>
+<main class="wrap">
 
-<div id="modal-root"></div>
-<div id="toast" role="status" aria-live="polite"></div>
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow"><span class="num">2026.12.03</span><span class="eyebrow-sep" aria-hidden="true">·</span>안내</p>
+    <h1 id="hero-title">묘연은 지금,<br />개편을 준비하고 있어요</h1>
+    <p class="lead">새 인연을 잇는 일은, 준비가 끝난 뒤에 다시 시작하려고 합니다. 지금은 프로토타입 점검과 정식 서비스 개편을 진행하고 있고, 그동안 새 신청은 받지 않습니다.</p>
+  </section>
 
-<script src="engine/manseryeok.js"></script>
-<script src="engine/tables.js"></script>
-<script src="engine/chart.js"></script>
-<script src="data/types.js"></script>
-<script src="data/values.js"></script>
-<script src="engine/relation.js"></script>
-<script src="data/people.js"></script>
-<script src="data/scenarios.js"></script>
-<script src="app/taeguk.js"></script>
-<script src="app/core.js"></script>
-<script src="app/views-home.js"></script>
-<script src="app/views-core.js"></script>
-<script src="app/views-more.js"></script>
-<script src="app/boot.js"></script>
+  <section class="sec" aria-labelledby="sec1">
+    <div class="sec-head"><span class="sec-no">01</span><h2 id="sec1">지금 이 페이지에서</h2></div>
+    <ul class="plain">
+      <li>
+        <b>새 신청은 받지 않습니다.</b>
+        <span>소개팅 참여 신청과 인연 잇기 기능은 모두 닫아 두었습니다. 준비가 끝나면 이 자리에서 다시 안내드릴게요.</span>
+      </li>
+      <li>
+        <b>이 기기의 임시 데이터를 정리합니다.</b>
+        <span>이 페이지를 열 때, 이 브라우저에 남아 있던 묘연 데이터를 지웁니다. 남은 것이 없으면 아무것도 하지 않아요. 무엇을 지우는지는 아래 02에 적어 두었습니다.</span>
+      </li>
+      <li>
+        <b>냥도사는 그대로입니다.</b>
+        <span>같은 주소를 쓰는 냥도사의 저장 데이터는 하나도 건드리지 않았습니다.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="sec2">
+    <div class="sec-head"><span class="sec-no">02</span><h2 id="sec2">이 기기의 묘연 데이터</h2></div>
+    <p class="sub">이 페이지는 저장된 값을 화면에 쓰지 않고, 몇 개가 남아 있는지만 확인합니다. 기기 밖으로 보내는 것도 없습니다.</p>
+
+    <div class="state" role="status" aria-live="polite">
+      <p class="state-text" id="state-text">이 브라우저의 묘연 임시 데이터를 확인하고 있어요.</p>
+    </div>
+
+    <noscript>
+      <p class="warn">브라우저에서 스크립트가 꺼져 있어, 이 기기의 묘연 데이터를 자동으로 정리하지 못했습니다. 브라우저 설정에서 스크립트를 켠 뒤 새로고침해 주세요. 냥도사는 그대로 이용할 수 있습니다.</p>
+    </noscript>
+
+    <dl class="facts">
+      <div class="fact">
+        <dt>정리 전</dt>
+        <dd id="fact-before">확인 중</dd>
+      </div>
+      <div class="fact">
+        <dt>정리 후</dt>
+        <dd id="fact-after">확인 중</dd>
+      </div>
+      <div class="fact">
+        <dt>냥도사 데이터</dt>
+        <dd id="fact-nyang">확인 중</dd>
+      </div>
+      <div class="fact">
+        <dt>서버 전송</dt>
+        <dd>없음 — 이 페이지는 데이터를 보내지 않아요</dd>
+      </div>
+    </dl>
+
+    <h3 class="sub-head">이 페이지가 지우는 항목</h3>
+    <ul class="plain plain--sm">
+      <li>
+        <b>연락처</b>
+        <span>카카오톡 ID나 이메일처럼 연락받을 곳으로 적은 값</span>
+      </li>
+      <li>
+        <b>생년월일시 원본</b>
+        <span>내 것과 상대방 것 모두</span>
+      </li>
+      <li>
+        <b>명식 요약</b>
+        <span>생년월일시에서 계산한 일간·일지·오행 개수</span>
+      </li>
+      <li>
+        <b>프로필과 설문</b>
+        <span>이름, 생활권, 가치관 응답, 인연 카드 답변</span>
+      </li>
+      <li>
+        <b>신청서와 초대 기록</b>
+        <span>소개팅 신청 초안, 인연 초대 기록, 공유 코드</span>
+      </li>
+    </ul>
+
+    <p class="foot-note">묘연과 냥도사는 같은 주소(<span class="num">m-vanta.github.io</span>)를 쓰기 때문에 브라우저의 저장 공간을 함께 씁니다. 그래서 이 페이지는 묘연이 쓴 항목 <code>(myoyeon.*)</code>만 골라 지우고, 냥도사 항목 <code>(nyangsaJu.*)</code>은 그대로 둡니다. 브라우저 저장 공간을 통째로 비우는 동작은 하지 않습니다.</p>
+
+    <button type="button" class="btn btn--ghost" id="sweep">
+      <span>묘연 데이터 다시 확인하고 지우기</span>
+      <span class="btn-mark" aria-hidden="true">→</span>
+    </button>
+    <p class="hint">다른 탭에 묘연을 열어 두었다면 그 탭을 먼저 닫아 주세요. 열린 탭이 데이터를 다시 저장할 수 있어요.</p>
+    <p class="result" id="sweep-result" role="status" aria-live="polite"></p>
+    <p class="foot-note">다른 기기나 다른 브라우저에 남은 데이터는 이 페이지에서 지울 수 없습니다. 그 기기에서도 이 주소를 한 번 열어 주세요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="sec3">
+    <div class="sec-head"><span class="sec-no">03</span><h2 id="sec3">냥도사는 그대로예요</h2></div>
+    <p class="sub">사주로 보는 고양이 도사, 냥도사는 지금도 그대로 이용할 수 있습니다. 묘연의 개편 소식은 준비가 끝나는 대로 이 페이지에서 알려드릴게요.</p>
+    <a class="btn btn--solid" href="https://m-vanta.github.io/nyang-saju/">
+      <span>냥도사 열기</span>
+      <span class="btn-mark" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <footer class="pagefoot">
+    <span>묘연 <span class="hanja" lang="zh">妙緣</span> · Myoyeon</span>
+    <span>준비 중인 개인 프로젝트 · 2026.12</span>
+  </footer>
+
+</main>
+
+<script src="assets/notice.js"></script>
 </body>
 </html>

@@ -1,16 +1,25 @@
 {
-  "name": "myoyeon",
-  "version": "3.0.0-mvp-v3",
-  "built_at": "2026-12-01T10:50:00.588Z",
-  "files_referenced": 17,
-  "scripts_checked": 14,
-  "cat_assets": 10,
-  "total_bytes": 799005,
+  "name": "myoyeon-emergency-notice",
+  "version": "1.0.1",
+  "kind": "static-fallback",
+  "built_at": "2026-12-03T09:58:12+09:00",
+  "entry": "index.html",
+  "files": [
+    "index.html",
+    "assets/notice.css",
+    "assets/notice.js",
+    "fonts/Paperlogy-4Regular.woff2",
+    "fonts/Paperlogy-5Medium.woff2",
+    "fonts/Paperlogy-7Bold.woff2",
+    "fonts/Paperlogy-8ExtraBold.woff2",
+    "fonts/Pretendard-Subset.woff2",
+    "fonts/Hanja-Subset.woff2"
+  ],
   "notes": [
-    "index.html 로컬 참조 17개 확인",
-    "스크립트 14개 문법 확인",
-    "팔자 고양이 자산 10종 확인",
-    "콘솔 출력 · 쿼리스트링 · 개인정보 해시 노출 점검",
-    "라우트 10개 정의 확인"
+    "묘연 개편 준비 안내 — 개편 기간의 안전 폴백 페이지",
+    "공개 문구에서 내부 개발 단계 표기를 없애고, 개인정보라는 표현으로 통일 (화면·스크립트·문서)",
+    "입력 폼·소개팅 신청 기능·동적 HTML 렌더링 없음 (정적 마크업 + textContent 갱신만)",
+    "myoyeon.* 키만 키 단위로 삭제 · nyangsaJu.* 및 다른 서비스 키는 보존",
+    "localStorage.clear() 사용 안 함 · URL 파라미터 읽지 않음 · 네트워크 요청 없음"
   ]
 }
