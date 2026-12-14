@@ -100,13 +100,14 @@ function factsOf(ctx){
  };
 }
 function ruleFree(ctx){
- // This is the real current app free output, NOT a synthetic "rule" rewrite.
- // Do not give it to Claude; do not silently use the ruleDoc paid sections.
+ // The engine's current free output is used as-is except anonymising the
+ // fixture display-name placeholder. Never send this output to Claude.
  const f=ctx.free;
+ const anon=x=>String(x||"").split(ctx.names||"").join("손님");
  const text=[f.def,f.essay,f.bombPublic,...(f.traits||[]).map(t=>t.label+" "+t.text)].join("\n").trim();
- return {title:f.name,intro:f.def,essay:f.essay,cat_line:f.bombPublic,
-   perspectives:(f.traits||[]).map(t=>({heading:t.label,text:t.text,finding_refs:t.refs||[]})),
-   text,source:"NyangRender.buildFree (same engine buildContext)"};
+ return {title:f.name,intro:anon(f.def),essay:anon(f.essay),cat_line:anon(f.bombPublic),
+   perspectives:(f.traits||[]).map(t=>({heading:anon(t.label),text:anon(t.text),finding_refs:t.refs||[]})),
+   text:anon(text),source:"NyangRender.buildFree (same engine buildContext); name placeholder anonymized"};
 }
 function requestFor(facts,arm){
  if(arm!=="B"&&arm!=="C")throw Error("Unknown arm");
