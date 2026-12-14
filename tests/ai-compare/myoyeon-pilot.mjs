@@ -7,7 +7,7 @@
  * analysis and Finding loaders. Live calls: 2 max, only with --live.
  * Nothing is sent with --self-test or --inspect.
  */
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadEngine } from "./lib/load.mjs";
@@ -17,6 +17,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const MODEL = "claude-sonnet-5-5";
 const MAX_TOKENS = 2200;
 const VERSION = "same-chart-method-pilot-1";
+const STORY_SKILL = readFileSync(resolve(ROOT,"skills/myoyeon-narrative/SKILL.md"),"utf8");
 const BASE_SYSTEM = [
   "너는 묘연 사주 콘텐츠의 한국어 풀이 작가다.",
   "명식·사실·근거는 입력의 동일한 규칙 엔진에서 계산했다. 명식을 재계산하지 않는다.",
@@ -64,6 +65,8 @@ function args(){
   else if(a[i]==="--inspect")o.mode="inspect";
   else if(a[i]==="--self-test")o.mode="self-test";
   else if(a[i]==="--live")o.mode="live";
+  else if(a[i]==="--story-inspect")o.mode="story-inspect";
+  else if(a[i]==="--story-live")o.mode="story-live";
   else if(a[i]==="--help")o.mode="help";
   else throw Error("알 수 없는 옵션: "+a[i]);
  }
@@ -201,10 +204,59 @@ function resultSection(r){
    "\n**"+(i+1)+". "+p.heading+"**\n"+p.text+"\n근거: "+p.finding_refs.join(", ")),
    "> "+d.cat_line,"제약: "+(d.limits||[]).join(" / ")].join("\n\n");
 }
+function existingC(id, A) {
+ const dir=resolve(ROOT,"out");
+ if(!existsSync(dir))return null;
+ const dirs=readdirSync(dir).filter(n=>n.startsWith("same-chart-"+id+"-")).sort().reverse();
+ for(const name of dirs){
+  const file=resolve(dir,name,"result.json");
+  if(!existsSync(file))continue;
+  let data;try{data=JSON.parse(readFileSync(file,"utf8"))}catch{continue}
+  if(data.fixture!==id || data.version!==VERSION || !data.C?.doc || !data.A)continue;
+  // Required for a fair comparison. Baseline text cannot change between runs.
+  if(JSON.stringify(data.A)!==JSON.stringify(A))continue;
+  return {source_file:file,doc:data.C.doc,usage:data.C.usage,audit:data.C.audit};
+ }
+ return null;
+}
+function storyReport(data){
+ const lines=[
+  "# 묘연 스토리텔링 스킬 D 실험 · "+data.fixture,
+  "",
+  "이전 실험 C와 동일한 명식·동일한 CORE→DOMAIN→DEEPEN 지시·동일 모델·동일 출력 규격. **차이 변수는 스토리텔링 스킬 추가뿐**.",
+  "이 결과는 독자 평가가 아닌 원고 대조용입니다. 가상 개인의 실제 성격·사건을 입증하지 않습니다.",
+  "",
+  "## 기준 C · 명리 방법론만 사용 (이전 실행 출력)",
+  resultSection(data.C),
+  "",
+  "## 후보 D · 같은 방법론 + 묘연 스토리텔링 스킬",
+  resultSection(data.D),
+  "",
+  "## 출처 및 토큰 사용",
+  "- 기존 C 원본: "+data.baseline_source,
+  "- 적용한 스킬: `skills/myoyeon-narrative/SKILL.md` (공개 MIT 스킬들의 기법을 묘연에 맞춰 재작성)",
+  "- 동일 모델: "+MODEL+", 출력 상한 "+MAX_TOKENS,
+  "- C 토큰 (입력/출력): "+(data.C?.usage?.input_tokens??"?")+"/"+(data.C?.usage?.output_tokens??"?"),
+  "- D 토큰 (입력/출력): "+(data.D?.usage?.input_tokens??"?")+"/"+(data.D?.usage?.output_tokens??"?"),
+  "- D 기본 출력/근거 ID 경고: "+(data.D?.audit?.issues?.join("; ")||data.D?.error||"0건 (의미 검증 아님)"),
+  "",
+  "## 사람이 평가해야 할 항목 (실제 독자 블라인드 평가 전 미확정)",
+  "- [ ] 처음 두 문장에서 계속 읽고 싶은 질문이 생기는가?",
+  "- [ ] 명식의 최소 두 근거가 이야기 중간의 관점 전환을 실제로 뒷받침하는가?",
+  "- [ ] C의 전문 용어 나열보다 이해하기 쉬우면서 **정보를 잃지 않았는가**?",
+  "- [ ] 이야기 속에 명식으로 확인할 수 없는 인물 경험·감정·상대 행동이 끼어들지 않았는가?",
+  "- [ ] 냥도사의 마지막 한마디가 첫 질문을 회수하며 식상한 격언이 아닌가?",
+  "- [ ] 같은 원고를 다른 명식에 붙이면 어색할 만큼 명식 고유의 단서가 남는가?",
+  "",
+  "## 종료 기준",
+  "자동 출력 검사 합격이나 한 번의 흥미로운 문장만으로 AI 도입 확정 금지. 동일 A/C 대비 사람 읽기 점검 뒤 결정."
+ ];
+ return lines.join("\n");
+}
 async function main(){
  const o=args();
  if(o.mode==="help"){
-  console.log("node tests/ai-compare/myoyeon-pilot.mjs --self-test | --fixture QA05 --inspect | --fixture QA05 --live");
+  console.log("node tests/ai-compare/myoyeon-pilot.mjs --self-test | --fixture QA05 --story-inspect | --fixture QA05 --story-live");
   return;
  }
  const fixture=safeReadFixture(o.fixture);
@@ -224,6 +276,37 @@ async function main(){
     "B/C 공통 입력 "+B.messages[0].content.length+"자");
   console.log("A (규칙 엔진 무료 원고):\n"+markdown({fixture:o.fixture,A,B:null,C:null}).split("## B ·")[0]);
   if(o.mode==="inspect")console.log("다음 (선택): 동일 터미널에서 --live를 명시해야 Claude 2회 호출");
+  return;
+ }
+ const D={...C,system:C.system+"\n\n=== Myoyeon narrative skill: test D only ===\n"+STORY_SKILL};
+ if(C.model!==D.model||C.max_tokens!==D.max_tokens||
+    C.messages[0].content!==D.messages[0].content)throw Error("C/D 모델·명식 입력 불일치");
+ if(o.mode==="story-inspect"||o.mode==="story-live"){
+  const previous=existingC(o.fixture,A);
+  if(!previous)throw Error("동일 명식·동일 규칙 원고의 이전 C 원본(result.json)이 없습니다. 먼저 기존 실험 out/ 디렉터리를 확인하세요. API 호출 안 함.");
+  if(o.mode==="story-inspect"){
+   console.log("PASS: old C restored, identical chart data/model/JSON schema, story skill D is the ONLY changed variable. API calls 0.");
+   console.log("명식:",o.fixture,", 기존 C 파일:",previous.source_file);
+   console.log("C 시스템 규칙 "+C.system.length+"자 / D 전체 규칙 "+D.system.length+"자 / 원본 명식 "+D.messages[0].content.length+"자");
+   console.log("다음: --story-live 는 Claude 1회 호출. 스킬은 API 메시지에 명시적으로 추가되며, 제3자 코드는 실행하지 않음.");
+   return;
+  }
+  const key=process.env.MYOYEON_ANTHROPIC_API_KEY;
+  if(!key)throw Error("MYOYEON_ANTHROPIC_API_KEY 미설정. 키를 채팅·코드에 노출하지 마세요.");
+  const result={version:VERSION,fixture:o.fixture,baseline_source:previous.source_file,
+    C:{doc:previous.doc,usage:previous.usage,audit:previous.audit},D:null};
+  const outdir=resolve(ROOT,"out","storytelling-"+o.fixture+"-"+new Date().toISOString().replace(/[:.]/g,"-"));
+  mkdirSync(outdir,{recursive:true});
+  try {
+   const answer=await realCall(D,key); // Exactly one API call, no retries.
+   result.D={...answer,audit:answer.doc?audit(answer.doc,facts):null};
+  }catch(e){result.D={error:String(e.message||e),usage:null,doc:null}}
+  writeFileSync(resolve(outdir,"result.json"),JSON.stringify(result,null,2),"utf8");
+  const report=storyReport(result);
+  writeFileSync(resolve(outdir,"report.md"),report,"utf8");
+  console.log(report);
+  console.log("\n결과 폴더: "+outdir);
+  console.log("실제 비용은 Anthropic Console 확인. 코드만 적용했다고 품질 향상을 입증한 것이 아님.");
   return;
  }
  if(o.mode!=="live")throw Error("실행 모드 오류");
