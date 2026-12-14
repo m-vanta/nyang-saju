@@ -179,7 +179,7 @@ function markdown(data){
  resultSection(data.C),
  "",
  "## 결함·사용량",
- ...["B","C"].map(k=>"- "+k+": "+(data[k]?.audit?.issues?.join("; ")||"결과 없음 또는 자동 구조 경고 없음")+
+ ...["B","C"].map(k=>"- "+k+": "+(!data[k]?"미실행":data[k].error?"API 호출 오류: "+data[k].error:!data[k].audit?"자동 구조검사 미수행":data[k].audit.issues.length?data[k].audit.issues.join("; "):"기본 JSON/근거 ID 구조 경고 0건 (해석의 타당성·개인화는 별도 검토 필요)")+
    " | 입력 "+(data[k]?.usage?.input_tokens??"미측정")+
    " / 출력 "+(data[k]?.usage?.output_tokens??"미측정")+
    " / 내부 추론 "+(data[k]?.usage?.thinking_tokens??"미측정")),
