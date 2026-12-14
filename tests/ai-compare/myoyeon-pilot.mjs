@@ -46,7 +46,7 @@ const SCHEMA={
   properties:{
     title:{type:"string"},
     intro:{type:"string"},
-    perspectives:{type:"array",minItems:3,maxItems:3,items:{
+    perspectives:{type:"array",items:{
       type:"object",
       properties:{heading:{type:"string"},text:{type:"string"},finding_refs:{type:"array",items:{type:"string"}}},
       required:["heading","text","finding_refs"],additionalProperties:false
