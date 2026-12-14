@@ -103,7 +103,7 @@ function ruleFree(ctx){
  // The engine's current free output is used as-is except anonymising the
  // fixture display-name placeholder. Never send this output to Claude.
  const f=ctx.free;
- const anon=x=>String(x||"").split(ctx.names||"").join("손님");
+ const anon=x=>ctx.names?String(x||"").split(ctx.names).join("손님"):String(x||"");
  const text=[f.def,f.essay,f.bombPublic,...(f.traits||[]).map(t=>t.label+" "+t.text)].join("\n").trim();
  return {title:f.name,intro:anon(f.def),essay:anon(f.essay),cat_line:anon(f.bombPublic),
    perspectives:(f.traits||[]).map(t=>({heading:anon(t.label),text:anon(t.text),finding_refs:t.refs||[]})),
