@@ -12,7 +12,7 @@ import { buildContext } from "./lib/readings.mjs";
 
 const ROOT=dirname(fileURLToPath(import.meta.url));
 const FIXTURES=JSON.parse(readFileSync(resolve(ROOT,"fixtures/charts.json"),"utf8"));
-const SKILL=readFileSync(resolve(ROOT,"skills/myoyeon-story-director-v2/SKILL.md"),"utf8");
+const SKILL=readFileSync(resolve(ROOT,"skills/myoyeon-story-director-v2/RUNTIME.md"),"utf8");
 const MODEL="claude-sonnet-5-5";
 const VERSION="myoyeon-story-director-v2-20261215";
 const MAX_TOKENS=2600;
